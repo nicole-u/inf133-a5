@@ -36,4 +36,8 @@ export class Expenses {
   delete() {
     //delete expense with expense service
   }
+
+  buttonChecker() {
+    console.log("button clicked");
+  }
 }

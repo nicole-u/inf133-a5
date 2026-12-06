@@ -5,7 +5,7 @@ import { LocalStorage } from '../services/local-storage';
 import { Expense } from './expense/expense';
 
 @Component({
-  imports: [],
+  imports: [CommonModule],
   selector: 'app-expenses',
   styleUrl: './expenses.scss',
   templateUrl: './expenses.html',
@@ -31,10 +31,12 @@ export class Expenses {
 
   add() {
     //add expense with expense service
+    console.log("expense added!") //PLACEHOLDER CODE
   }
 
   delete() {
     //delete expense with expense service
+    console.log("expense deleted!") //PLACEHOLDER CODE
   }
 
   buttonChecker() {

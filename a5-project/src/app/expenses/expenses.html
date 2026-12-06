@@ -1,11 +1,20 @@
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Space%20Grotesk%7CJosefin%20Sans%7CUrbanist%7CGoogle%20Sans">
-        
-    <main>
-        <header>
-            <h2 id="title">Informatics 133 Expense Tracker</h2>
-        </header>
-        <button (click)="buttonChecker()">Add Expense</button>
-        <p>This page exists and links properly!</p>
-        <p>This is the expenses page!</p>
-    </main>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Space%20Grotesk%7CJosefin%20Sans%7CUrbanist%7CGoogle%20Sans"> 
+<main>
+    <header>
+        <h2 id="title">Informatics 133 Expense Tracker</h2>
+    </header>
+    <button (click)="open()">Add Expense</button>
+    <p>This page exists and links properly!</p>
+    <p>This is the expenses page!</p>
+
+    <!-- this would be a modal if it was ionic but tbh i hate ionic so it's an input form instead-->
+    <div *ngIf="visible" class="expense-form-container">
+        <!--just so i know this thing works--><p>This form has opened!</p>
+        <h4 id="form-title">New Expense</h4>
+
+        <form (ngSubmit)="add()">
+
+        </form>
+    </div>
+</main>
 

@@ -27,4 +27,11 @@ export class Expense {
   get expenseMethod() {
     return this.paymentMethod;
   }
+
+  clearAll() {
+    this.name = "";
+    this.price = 0;
+    this.category = "";
+    this.paymentMethod = "";
+  }
 }

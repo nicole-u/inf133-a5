@@ -7,7 +7,10 @@ import { Expense } from '../expenses/expense/expense';
     providedIn: "root"
 })
 
-@Service()
 export class ExpenseService {
     public allExpenses = [];
+
+    public load() {
+
+    }
 }

@@ -8,7 +8,7 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 ## Project Basics
 1. What framework(s) did you use?
-
+- Angular
 
 
 2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
@@ -20,6 +20,8 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
+- project inspired by "https://www.geeksforgeeks.org/angular-js/expense-tracker-using-angular/" but incorporated more utility
+- for local storage: https://dev.to/codewithrajat/mastering-angular-local-storage-simplified-standard-and-interactive-implementation-for-frontend-3lhe
 
 
 

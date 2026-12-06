@@ -1,19 +1,38 @@
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Space%20Grotesk%7CJosefin%20Sans%7CUrbanist%7CGoogle%20Sans"> 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Space%20Grotesk%7CJosefin%20Sans%7CUrbanist%7CGoogle%20Sans">
+
+<link rel="stylesheet" href="bootstrap-css/bootstrap.min.css">
+<link rel="stylesheet" href="bootstrap-css/override.css">
 <main>
     <header>
         <h2 id="title">Informatics 133 Expense Tracker</h2>
     </header>
-    <button (click)="open()">Add Expense</button>
+    <button id="newExpense" (click)="open()">Add Expense</button>
     <p>This page exists and links properly!</p>
     <p>This is the expenses page!</p>
 
     <!-- this would be a modal if it was ionic but tbh i hate ionic so it's an input form instead-->
     <div *ngIf="visible" class="expense-form-container">
-        <!--just so i know this thing works--><p>This form has opened!</p>
         <h4 id="form-title">New Expense</h4>
 
         <form (ngSubmit)="add()">
+            <label><strong>*</strong> required</label><br><br>
+            <label>Expense Name: </label>
+            <input type="text" [(ngModel)]="currentExpense.name" name="expense_name" placeholder="What did you buy?"><br><br>
 
+            <label>Price (in US dollars): *</label>
+            <input type="number" [(ngModel)]="currentExpense.price" name="expense_price" placeholder="Price?" required><br><br>
+
+            <label>Type of Expense: *</label>
+            <select [(ngModel)]="currentExpense.category" name="expense_category" required>
+                <option *ngFor="let category of expenseCategories" [value]="category">{{category}}</option>
+            </select><br><br>
+
+            <label>Payment Method: *</label>
+            <select [(ngModel)]="currentExpense.paymentMethod" name="payment_method" required>
+                <option *ngFor="let method of paymentMethods" [value]="method">{{method}}</option>
+            </select><br><br><br>
+            <button (click)="close()">Cancel</button>
+            <button type="submit">Save Expense</button>
         </form>
     </div>
 </main>

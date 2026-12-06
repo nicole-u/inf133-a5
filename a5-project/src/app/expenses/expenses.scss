@@ -8,6 +8,7 @@ main {
     justify-content: center;
     font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
     font-size:1.75em;
+    color: #032623;
 }
 
 p {
@@ -18,14 +19,16 @@ p {
 }
 
 header {
-    background: #62a877;
+    background: #78ca90;
     padding:1.5%;
     height:auto;
+    max-width:100%;
+    background-size:cover;
 }
 
 .expense-form-container {
-    background:white;
-    box-shadow: 1px 4px 6px 0 rgba(255, 255, 255, 0.5);
+    background:rgb(31, 42, 42);
+    box-shadow: 1px 4px 9px 0 rgba(0, 0, 0, 0.5);
 }
 
 #form-title {
@@ -33,4 +36,24 @@ header {
     justify-content:center;
     font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
     font-size:1.25em;
+    background: #78ca90;
+    padding:1.5%;
+    color: #032623;
+}
+
+form {
+    background: rgb(31, 42, 42);
+}
+
+label {
+    font-family: "Urbanist", "Google Sans", sans-serif;
+    font-weight:400;
+    color:rgb(254, 248, 240);
+    padding:1%;
+}
+
+input {
+    //color:rgb(254, 248, 240);
+    padding:0.5%;
+    font-family: "Urbanist", "Google Sans", sans-serif;
 }

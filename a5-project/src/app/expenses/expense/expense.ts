@@ -1,16 +1,17 @@
 import { Component } from '@angular/core';
 
-@Component({
-  imports: [],
-  selector: 'app-expense',
-  styleUrl: './expense.scss',
-  templateUrl: './expense.html',
-})
 export class Expense {
-  name:string = "";
-  price:number = 0;
-  category:string = "";
-  paymentMethod:string = "";
+  name:string;
+  price:number;
+  category:string;
+  paymentMethod:string;
+
+  constructor(name:string, price:number, category:string, paymentMethod:string) {
+    this.name = name;
+    this.price = price;
+    this.category = category;
+    this.paymentMethod = paymentMethod;
+  }
 
   get expenseName() {
     return this.name;

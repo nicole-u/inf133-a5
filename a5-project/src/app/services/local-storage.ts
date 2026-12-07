@@ -5,23 +5,16 @@ import { Injectable } from "@angular/core";
     providedIn: "root"
 })
 
-export class LocalStorage {
+export class LocalStorageService {
     //assuming all valid inputs
     constructor() {}
 
-    setItem(key:string, data:any) {
+    save(key:string, data:any) {
         localStorage.setItem(key, JSON.stringify(data));
     }
 
-    getItem(key:string) {
-        var returnedData = localStorage.getItem(key);
-        var parsed;
-        if (returnedData) {
-            parsed = JSON.parse(returnedData);
-        } else {
-            parsed = null;
-        }
-        return parsed;
+    load(key:string) {
+        return localStorage.getItem(key);
     }
 
     removeItem(key:string) {

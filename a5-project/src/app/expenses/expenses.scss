@@ -11,6 +11,65 @@ main {
     color: #032623;
 }
 
+table {
+    color: rgb(254, 248, 240);
+    font-family: "Urbanist", "Google Sans", sans-serif;
+    padding: 2%;
+    text-align:center;
+    width:100%;
+    border-collapse:collapse;
+    background-color: rgb(63, 84, 84);
+}
+
+th {
+    font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
+    //font-size: 1.05em;
+    font-weight:700;
+    padding: 2%;
+    background-color:#a2eab8;
+    color:#032623;
+    border:1px solid #78ca90;
+}
+
+tr, td {
+    padding: 1%;
+    border:1px solid rgb(48, 68, 68)
+}
+
+#cancelButton {
+    background:#eaa2a2;
+    padding:2%;
+    font-size:1.1em;
+    font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
+    border:none;
+    margin-bottom: 2%;
+}
+
+#submitButton {
+    background: #a2eab8;
+    padding:2%;
+    font-size: 1.1em;
+    font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
+    border:none;
+    margin-right: 5%;
+    margin-left: 1%;
+    margin-bottom:2%;
+}
+
+#newExpense {
+    text-align:center;
+    justify-content:center;
+    display:flex;
+    margin:auto;
+    font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
+    background: #a2eab8;
+    font-weight:500;
+    font-size:1.2em;
+    padding: 1%;
+    width:30%;
+    border-color: rgb(69, 134, 126);
+}
+
 p {
     font-family: "Urbanist", "Google Sans", sans-serif;
     font-size:1.25em;

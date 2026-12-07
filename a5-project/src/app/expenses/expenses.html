@@ -4,18 +4,27 @@
     <header>
         <h2 id="title">Informatics 133 Expense Tracker</h2>
     </header>
+    <br>
     <button id="newExpense" (click)="open()">Add Expense</button>
-    <p>This page exists and links properly!</p>
-    <p>This is the expenses page!</p>
+    <p *ngIf="expenses.length <= 0 && !visible">No expenses! Click the button to add one.</p>
 
     <!--expense list-->
+    <br>
     <div *ngIf="expenses.length > 0 && !visible">
-        <header>
-            <p>Category</p>
-            <p>Name</p>
-            <p>Price</p>
-            <p>Payment Method</p>
-        </header>
+        <table>
+            <th>Category</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Payment Method</th>
+            <tr *ngFor="let expense of expenses">
+                <td>{{ expense.expenseCategory }}</td>
+                <td>{{ expense.expenseName }}</td>
+                <td>${{ expense.expensePrice }}</td>
+                <td>{{ expense.expenseMethod }}</td>
+            </tr>
+
+        </table>
+        <p><strong>Total:</strong> ${{ totalPrice.toFixed(2) }}</p>
     </div>
 
     <!-- this would be a modal if it was ionic but tbh i hate ionic so it's an input form instead-->
@@ -25,22 +34,23 @@
         <form (ngSubmit)="add()">
             <label><strong>*</strong> required</label><br><br>
             <label>Expense Name: </label>
-            <input type="text" [(ngModel)]="currentExpense.name" name="expense_name" placeholder="What did you buy?"><br><br>
+            <input type="text" [(ngModel)]="expenseName" name="expense_name" placeholder="What did you buy?"><br><br>
 
             <label>Price (in US dollars): *</label>
-            <input type="number" [(ngModel)]="currentExpense.price" name="expense_price" placeholder="Price?" required><br><br>
+            <input type="number" [(ngModel)]="expensePrice" name="expense_price" placeholder="Price?" required><br><br>
 
             <label>Type of Expense: *</label>
-            <select [(ngModel)]="currentExpense.category" name="expense_category" required>
+            <select [(ngModel)]="expenseCategory" name="expense_category" required>
                 <option *ngFor="let category of expenseCategories" [value]="category">{{category}}</option>
             </select><br><br>
 
             <label>Payment Method: *</label>
-            <select [(ngModel)]="currentExpense.paymentMethod" name="payment_method" required>
+            <select [(ngModel)]="expenseMethod" name="payment_method" required>
                 <option *ngFor="let method of paymentMethods" [value]="method">{{method}}</option>
             </select><br><br><br>
-            <button (click)="close()">Cancel</button>
-            <button type="submit">Save Expense</button>
+            
+            <button type="submit" id="submitButton">Save Expense</button>
+            <button (click)="close()" id="cancelButton">Cancel</button>
         </form>
     </div>
 </main>

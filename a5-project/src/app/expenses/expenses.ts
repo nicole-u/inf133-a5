@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ExpenseService } from '../services/expense-service';
 import { CommonModule } from '@angular/common';
-import { LocalStorage } from '../services/local-storage';
+import { LocalStorageService } from '../services/local-storage';
 import { Expense } from './expense/expense';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule,],
   selector: 'app-expenses',
   styleUrl: './expenses.scss',
   templateUrl: './expenses.html',
@@ -17,9 +17,16 @@ export class Expenses {
   visible:boolean = false;
   expenseCategories = ["Rent", "Bills", "Miscellaneous", "Groceries", "Eating Out", "Little Treats", "Clothes", "University", "Microtransactions", "Gas", "Entertainment", "Shopping", "Paying Friends", ];
   paymentMethods = ["Cash", "Debit", "Credit", "Zelle", "Paypal", "Venmo"];
-  currentExpense:Expense = new Expense();
+  expenseName:string="";
+  expensePrice:number=0;
+  expenseCategory:string="";
+  expenseMethod:string = "";
+  totalPrice:number = 0;
 
-  constructor (private expenseService: ExpenseService, private localStorage: LocalStorage) {}
+  constructor (private expenseService: ExpenseService, private localStorage: LocalStorageService) {
+    //this.expenseService.load();
+    this.expenses = this.expenseService.allExpenses;
+  }
 
   open() {
     this.visible = true;
@@ -27,12 +34,26 @@ export class Expenses {
 
   close() {
     this.visible = false;
-    this.currentExpense.clearAll;
+    this.expenseName = "";
+    this.expensePrice = 0;
+    this.expenseCategory = "";
+    this.expenseMethod = "";
   }
 
   add() {
-    //add expense with expense service
+    var newExpense;
+
+    if (this.expenseName) {
+      newExpense = new Expense(this.expenseName, Number(this.expensePrice.toFixed(2)), this.expenseCategory, this.expenseMethod);
+    } else {
+      newExpense = new Expense("", Number(this.expensePrice.toFixed(2)), this.expenseCategory, this.expenseMethod);
+    }
     console.log("expense added!") //PLACEHOLDER CODE
+    console.log(newExpense);
+    this.expenseService.save(newExpense);
+    this.expenses.push(newExpense);
+    this.totalPrice += this.expensePrice;
+    this.close();
   }
 
   delete() {

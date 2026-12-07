@@ -18,18 +18,34 @@ export class ExpenseService {
     public loadItems() {
         var allKeys = Object.keys(localStorage);
 
-        for (var i=0; i<allKeys.length; i++) {
-            var currentKey = allKeys[i];
-            console.log("key", i, currentKey);
-            var currentItem:string = localStorage.getItem(currentKey)!;
-            //TODO: local storage works but loading does not, parsing is off.
-            // figure out how to access all variables inside json.parse and then you're free
-            console.log("current item", currentItem);
-            var parsed = (JSON.parse(currentItem));
-            console.log("parsed", parsed);
-            var newExpense = new Expense("", parsed["price"], parsed["category"], parsed["paymentMethod"])
-            console.log("expense created", newExpense)
-            this.allExpenses.push(newExpense);
+        if (allKeys.length > 0) {
+            for (var i=0; i<allKeys.length; i++) {
+                var currentKey = allKeys[i];
+                console.log("key", i, currentKey);
+                var currentItem:string = localStorage.getItem(currentKey)!;
+                console.log("current item", currentItem);
+                var parsed = JSON.parse(currentItem);
+                console.log(parsed.name);
+                
+                console.log("parsed", parsed, parsed.price);
+                /* this doesn't work anymore for some reason
+                WDYM JSON PARSE RETURNS AN OBJECT INSTEAD OF A STRING NOW. WHY WASN'T IT WORKING LAST NIGHT GOD DAMN IT
+                parsed = parsed.split(",");
+                var split:string[] = [];
+                for (let i = 0; i < parsed.length; i++) {
+                    var element = parsed[i];
+                    element = element.split(":");
+                    split.push(element[1].replaceAll('"', ' ').replaceAll('}', ' ').replaceAll('{', ' ').trim());
+                }
+                */ 
+
+                //console.log("split", split);
+                var newExpense = new Expense(parsed.name, parsed.price, parsed.category, parsed.paymentMethod)
+                //console.log("expense created", newExpense)
+                this.allExpenses.push(newExpense);
+            }
+        } else {
+            console.log("no expenses in storage");
         }
     }
 

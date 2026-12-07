@@ -31,7 +31,7 @@
     <div *ngIf="visible" class="expense-form-container">
         <h4 id="form-title">New Expense</h4>
 
-        <form (ngSubmit)="add()">
+        <form>
             <label><strong>*</strong> required</label><br><br>
             <label>Expense Name: </label>
             <input type="text" [(ngModel)]="expenseName" name="expense_name" placeholder="What did you buy?"><br><br>
@@ -49,8 +49,8 @@
                 <option *ngFor="let method of paymentMethods" [value]="method">{{method}}</option>
             </select><br><br><br>
             
-            <button type="submit" id="submitButton">Save Expense</button>
-            <button (click)="close()" id="cancelButton">Cancel</button>
+            <button type="submit" id="submitButton" (click)="add()">Save Expense</button>
+            <button type="cancel" (click)="close()" id="cancelButton">Cancel</button>
         </form>
     </div>
 </main>

@@ -26,6 +26,9 @@ export class Expenses {
   constructor (private expenseService: ExpenseService, private localStorage: LocalStorageService) {
     //this.expenseService.load();
     this.expenses = this.expenseService.allExpenses;
+    for (let i = 0; i < this.expenses.length; i++) {
+      this.totalPrice += Number(this.expenses[i].expensePrice.toFixed(2))
+    }
   }
 
   open() {

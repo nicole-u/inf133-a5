@@ -1,7 +1,5 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Space%20Grotesk%7CJosefin%20Sans%7CUrbanist%7CGoogle%20Sans">
 
-<link rel="stylesheet" href="bootstrap-css/bootstrap.min.css">
-<link rel="stylesheet" href="bootstrap-css/override.css">
 <main>
     <header>
         <h2 id="title">Informatics 133 Expense Tracker</h2>
@@ -9,6 +7,16 @@
     <button id="newExpense" (click)="open()">Add Expense</button>
     <p>This page exists and links properly!</p>
     <p>This is the expenses page!</p>
+
+    <!--expense list-->
+    <div *ngIf="expenses.length > 0 && !visible">
+        <header>
+            <p>Category</p>
+            <p>Name</p>
+            <p>Price</p>
+            <p>Payment Method</p>
+        </header>
+    </div>
 
     <!-- this would be a modal if it was ionic but tbh i hate ionic so it's an input form instead-->
     <div *ngIf="visible" class="expense-form-container">

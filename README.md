@@ -66,7 +66,7 @@ Since this was created as an expense tracker, users are able to interact with th
 
 ### Part 3: Advanced feature
 11. What advanced feature did your app implement? In **about a paragraph**, describe the feature, making sure to justify how it meaningfully impacts the user experience.
-
+I backed up expense data and the saved budget to local storage. Each time an expense is created, it is saved to the storage and displayed on screen in a way that's easier to view. This way, people can keep track of their expenses without losing their data when refreshing.
 
 
 ### Part 4: Design & accessibility

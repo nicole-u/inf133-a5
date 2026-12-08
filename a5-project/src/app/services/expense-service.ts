@@ -10,7 +10,7 @@ import { Expense } from '../expenses/expense/expense';
 export class ExpenseService {
     public allExpenses:Expense[] = [];
     public savedBudget:number = 0;
-    currentExpenseNum:number = this.allExpenses.length + 1;
+    currentExpenseNum:number = 1;
 
     constructor() {
         this.loadItems();
@@ -18,6 +18,7 @@ export class ExpenseService {
 
     public loadItems() {
         var allKeys = Object.keys(localStorage);
+        console.log("contents of storage: ", Object.entries(localStorage));
 
         if (allKeys.length > 0) {
             for (var i=0; i<allKeys.length; i++) {
@@ -31,9 +32,9 @@ export class ExpenseService {
                 var currentItem:string = localStorage.getItem(currentKey)!;
                 console.log("current item", currentItem);
                 var parsed = JSON.parse(currentItem);
-                console.log(parsed.name);
+                //console.log(parsed.name);
                 
-                console.log("parsed", parsed, parsed.price);
+                //console.log("parsed", parsed, parsed.price);
                 /* this doesn't work anymore for some reason
                 WDYM JSON PARSE RETURNS AN OBJECT INSTEAD OF A STRING NOW. WHY WASN'T IT WORKING LAST NIGHT GOD DAMN IT
                 parsed = parsed.split(",");
@@ -48,6 +49,7 @@ export class ExpenseService {
                 //console.log("split", split);
                 var newExpense = new Expense(parsed.name, parsed.price, parsed.category, parsed.paymentMethod)
                 //console.log("expense created", newExpense)
+                this.currentExpenseNum += 1;
                 this.allExpenses.push(newExpense);
             }
         } else {
@@ -57,8 +59,10 @@ export class ExpenseService {
 
     public save(newExpense:Expense) {
         var currentKey:string = "expense" + this.currentExpenseNum;
+        this.currentExpenseNum += 1;
         window.localStorage.setItem(currentKey, JSON.stringify(newExpense));
         console.log(currentKey, newExpense);
+        console.log("contents of storage: ", Object.entries(localStorage));
         //this.allExpenses.push(newExpense);
         //console.log("saved", this.allExpenses)
     }
@@ -69,14 +73,17 @@ export class ExpenseService {
 
     public delete(key:string) {
         var toDelete = JSON.parse(window.localStorage.getItem(key)!);
-        this.allExpenses = this.allExpenses.filter(expense => expense.expenseName != toDelete.name && expense.expensePrice != toDelete.price && expense.expenseCategory != toDelete.category && expense.expenseMethod != toDelete.paymentMethod)
+        //this.currentExpenseNum -= 1;
+        console.log("contents of storage before deletion: ", Object.entries(localStorage));
         window.localStorage.removeItem(key);
+        this.allExpenses = this.allExpenses.filter(expense => expense.expenseName != toDelete.name && expense.expensePrice != toDelete.price && expense.expenseCategory != toDelete.category && expense.expenseMethod != toDelete.paymentMethod)
+        console.log("contents of storage after deletion: ", Object.entries(localStorage));
     }
 
     public clearAll() {
         window.localStorage.clear();
         this.allExpenses = [];
         this.savedBudget = 0;
-        console.log("cleared?", this.allExpenses);
+        console.log("cleared?", this.allExpenses, window.localStorage.length);
     }
 }

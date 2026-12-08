@@ -22,18 +22,23 @@ export class Expenses {
   expenseCategory:string="";
   expenseMethod:string = "";
   totalPrice:number = 0;
-  budget:number = 0;
+  budget:number;
   overBudget:boolean = false;
   budgetVisible:boolean = false;
   alertVisible:boolean = false;
+  deleteVisible:boolean = false;
+  keyToDelete:number = 0;
+  currentExpenseNum:number;
 
   constructor (private expenseService: ExpenseService, private localStorage: LocalStorageService) {
     //this.expenseService.load();
     this.expenses = this.expenseService.allExpenses;
     for (let i = 0; i < this.expenses.length; i++) {
       this.totalPrice += Number(this.expenses[i].expensePrice.toFixed(2))
+      console.log("saved expenses: ", this.expenses[i]);
     }
     this.budget = this.expenseService.savedBudget;
+    this.currentExpenseNum = this.expenseService.currentExpenseNum;
   }
 
   showAlert() {
@@ -42,6 +47,14 @@ export class Expenses {
 
   closeAlert() {
     this.alertVisible = false;
+  }
+
+  openDelete() {
+    this.deleteVisible = true;
+  }
+
+  closeDelete() {
+    this.deleteVisible = false;
   }
 
   openBudget() {
@@ -86,9 +99,13 @@ export class Expenses {
     this.close();
   }
 
-  delete(key:string) {
+  delete() {
+    console.log("before deletion", window.localStorage.length)
+    var key = "expense" + this.keyToDelete;
     this.expenseService.delete(key);
     console.log("expense deleted!")
+    console.log("after deletion", window.localStorage.length)
+    this.closeDelete();
   }
 
   clearAll() {

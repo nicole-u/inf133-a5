@@ -28,15 +28,15 @@ th {
     padding: 2%;
     background-color:#a2eab8;
     color:#032623;
-    border:1px solid #78ca90;
+    border:2px solid #78ca90;
 }
 
 tr, td {
     padding: 1%;
-    border:1px solid rgb(48, 68, 68)
+    border:2px solid rgb(48, 68, 68)
 }
 
-.cancelButton {
+#cancelButton {
     background:#eaa2a2;
     padding:2%;
     font-size:1.1em;
@@ -47,12 +47,74 @@ tr, td {
 
 #over {
     font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
-    font-size:1.2em;
+    font-size:1.4em;
     padding:2%;
-    color:#500000;
+    color:#ff5e5e;
+    font-weight:900;
 }
 
-.submitButton {
+#clearAlert {
+    background-color:#ffeeee;
+    z-index:10;
+    border:none;
+    box-shadow: 1px 4px 15px 0 rgba(0, 0, 0, 0.7);
+    padding:2%;
+}
+
+#alertText {
+    color:rgb(31, 42, 42);
+    text-align:center;
+}
+
+table#alertTable {
+    background-color:#ffeeee;
+    border:none;
+}
+
+tr.alert, td.alert {
+    border:none;
+}
+
+#cancelClear {
+    width:100%;
+    font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
+    padding:2%;
+    font-weight:700;
+    font-size:1.15em;
+    height:60%;
+    background-color:#78ca90;
+    border-color:#78ca90;
+}
+
+#confirmClear {
+    width:90%;
+    font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
+    padding:2%;
+    font-weight:700;
+    font-size:1.15em;
+    height:50%;
+    background-color:#b30202;
+    color:rgb(254, 248, 240);
+    border-color: #b30202;
+}
+
+#clearAll, #deleteExpense {
+    background-color:#b30202;
+    color:rgb(254, 248, 240);
+    border-color: #b30202;
+    padding:1.5%;
+    width:90%;
+    font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
+    text-align:center;
+    justify-content:center;
+    display:flex;
+    font-weight:500;
+    font-size:1.2em;
+    margin:1%;
+    margin-left:10%;
+}
+
+#submitButton {
     background: #a2eab8;
     padding:2%;
     font-size: 1.1em;
@@ -71,9 +133,23 @@ tr, td {
     background: #a2eab8;
     font-weight:500;
     font-size:1.2em;
-    padding: 1%;
-    width:30%;
+    padding: 1.5%;
+    width:100%;
     border-color: rgb(69, 134, 126);
+    margin:1%;
+}
+
+#navButtons {
+    background-color: rgb(38,52,52);
+    border-color:rgb(38, 52, 52);
+    width:100%;
+    justify-content:center;
+}
+
+tr.buttons, td.buttons {
+    border-color:rgb(38, 52, 52);
+    justify-content: center;
+    text-align:center;
 }
 
 #newBudget {
@@ -84,8 +160,9 @@ tr, td {
     background: #a2eab8;
     font-weight:500;
     font-size:1.2em;
-    padding: 1%;
-    width:30%;
+    padding: 1.5%;
+    width:100%;
+    margin:1%;
     border-color: rgb(69, 134, 126);
 }
 

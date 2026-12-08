@@ -76,5 +76,7 @@ export class ExpenseService {
     public clearAll() {
         window.localStorage.clear();
         this.allExpenses = [];
+        this.savedBudget = 0;
+        console.log("cleared?", this.allExpenses);
     }
 }

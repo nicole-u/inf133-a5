@@ -6,13 +6,34 @@
         <h2 id="title">Informatics 133 Expense Tracker</h2>
     </header>
     <br>
-    <button id="newExpense" (click)="open()">Add Expense</button>
-    <button id="newBudget" (click)="openBudget()">Set Budget</button>
-    <p *ngIf="expenses.length <= 0 && !visible">No expenses! Click the button to add one.</p>
+    <table id="navButtons">
+        <tr class="buttons">
+            <td class="buttons"><button *ngIf="!alertVisible" id="newExpense" (click)="open()">Add Expense</button></td>
+            <td class="buttons"><button *ngIf="!alertVisible" id="deleteExpense">Delete Expense</button></td>
+        </tr>
+        <tr class="buttons">
+            <td class="buttons"><button *ngIf="!alertVisible" id="newBudget" (click)="openBudget()">Set Budget</button></td>
+            <td class="buttons"><button *ngIf="!alertVisible" id="clearAll" (click)="showAlert()">Clear All</button></td>
+        </tr>
+    </table>
+    
+    <p *ngIf="expenses.length <= 0 && !visible && !budgetVisible && !alertVisible">No expenses! Click the button to add one.</p>
+
+    <!--clear all warning dialog-->
+    <div id="clearAlert" *ngIf="alertVisible">
+        <p id="alertText">This will clear your budget and all expenses!<br><br><strong style="font-size:1.25em">Are you sure you wish to proceed?</strong></p>
+        <br>
+        <table id="alertTable">
+            <tr class="alert">
+                <td class="alert"><button id="cancelClear" (click)="closeAlert()">No</button></td>
+                <td class="alert"><button id="confirmClear" (click)="clearAll()">Yes</button></td>
+            </tr>
+        </table>
+    </div>
 
     <!--expense list-->
     <br>
-    <div *ngIf="expenses.length > 0 && !visible && !budgetVisible">
+    <div *ngIf="expenses.length > 0 && !visible && !budgetVisible && !alertVisible">
         <table>
             <th>#</th>
             <th>Category</th>
@@ -28,8 +49,9 @@
             </tr>
 
         </table>
-        <p><strong>Total:</strong> ${{ totalPrice.toFixed(2) }}</p>
         <p *ngIf="budget > 0"><strong>Budget: </strong>$ {{ budget.toFixed(2) }}</p>
+        <p><strong>Total:</strong> ${{ totalPrice.toFixed(2) }}</p>
+        <p *ngIf="budget > 0"><strong>Remaining:</strong> ${{ (budget-totalPrice).toFixed(2) }}</p>
         <p *ngIf="totalPrice >= budget" id="over"><strong>You are over budget!</strong></p>
     </div>
 
@@ -40,8 +62,8 @@
             <label>Set Budget</label>
             <br>
             <input type="number" [(ngModel)]="budget" name="budget" placeholder="Set Budget" required><br><br>
-            <button type="submit" class="submitButton" (click)="setBudget()">Save</button>
-            <button type="cancel" (click)="closeBudget()" class="cancelButton">Cancel</button>
+            <button type="submit" id="submitButton" (click)="setBudget()">Save</button>
+            <button type="cancel" (click)="closeBudget()" id="cancelButton">Cancel</button>
         </form>
     </div>
 

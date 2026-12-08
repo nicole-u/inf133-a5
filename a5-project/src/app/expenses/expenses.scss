@@ -225,10 +225,23 @@ label {
     font-weight:400;
     color:rgb(254, 248, 240);
     padding:1%;
+    font-size:1.15em;
 }
 
 input {
     //color:rgb(254, 248, 240);
-    padding:0.5%;
+    padding:1.5%;
+    margin-left:1%;
     font-family: "Urbanist", "Google Sans", sans-serif;
+    width:85%;
+    font-size:1.15em;
+}
+
+select {
+    padding:1.5%;
+    margin-left:1%;
+    font-family: "Urbanist", "Google Sans", sans-serif;
+    width:85%;
+    height:auto;
+    font-size:1.15em;
 }

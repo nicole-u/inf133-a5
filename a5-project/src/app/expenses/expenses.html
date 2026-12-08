@@ -42,6 +42,7 @@
                 <td class="buttons"><button id="deleteConfirm" type="submit" (click)="delete()">Delete</button></td>
             </tr>
         </table>
+        <p *ngIf="failedDeletion"><em>Expense not found! Please try again.</em></p>
     </div>
 
     <div *ngIf="deleteVisible && expenses.length <= 0">
@@ -71,9 +72,9 @@
     </div>
 
     <div>
-        <p *ngIf="budget > 0 && !budgetVisible"><strong>Budget: </strong>$ {{ budget.toFixed(2) }}</p>
-        <p *ngIf="budget > 0 && expenses.length > 0"><strong>Total:</strong> ${{ totalPrice.toFixed(2) }}</p>
-        <p *ngIf="budget > 0 && !budgetVisible"><strong>Remaining:</strong> ${{ (budget-totalPrice).toFixed(2) }}</p>
+        <p *ngIf="budget > 0 && !budgetVisible && !alertVisible"><strong>Budget: </strong>$ {{ budget.toFixed(2) }}</p>
+        <p *ngIf="budget > 0 && expenses.length > 0 && !alertVisible"><strong>Total:</strong> ${{ totalPrice.toFixed(2) }}</p>
+        <p *ngIf="budget > 0 && !budgetVisible && !alertVisible"><strong>Remaining:</strong> ${{ (budget-totalPrice).toFixed(2) }}</p>
         <p *ngIf="totalPrice >= budget && budget > 0" id="over"><strong>You are over budget!</strong></p>
     </div>
 

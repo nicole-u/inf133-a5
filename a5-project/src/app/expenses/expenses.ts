@@ -116,7 +116,7 @@ export class Expenses {
 
   clearAll() {
     this.expenseService.clearAll();
-    this.expenses = [];
+    this.expenses.splice(0, this.expenses.length);
     this.budget = 0;
     this.closeAlert();
   }

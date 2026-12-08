@@ -95,8 +95,8 @@ export class ExpenseService {
 
     public clearAll() {
         window.localStorage.clear();
-        this.allExpenses = [];
+        this.allExpenses.splice(0, this.allExpenses.length);
         this.savedBudget = 0;
-        console.log("cleared?", this.allExpenses, window.localStorage.length);
+        console.log("cleared?", this.allExpenses, this.savedBudget, window.localStorage.length, Object.entries(localStorage));
     }
 }

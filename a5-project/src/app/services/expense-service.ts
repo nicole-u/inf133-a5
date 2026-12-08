@@ -10,7 +10,7 @@ import { Expense } from '../expenses/expense/expense';
 export class ExpenseService {
     public allExpenses:Expense[] = [];
     public savedBudget:number = 0;
-    currentExpenseNum:number = 1;
+    //currentExpenseNum:number = 1;
 
     constructor() {
         this.loadItems();
@@ -30,7 +30,7 @@ export class ExpenseService {
                 }
                 console.log("key", i, currentKey);
                 var currentItem:string = localStorage.getItem(currentKey)!;
-                console.log("current item", currentItem);
+                //console.log("current item", currentItem);
                 var parsed = JSON.parse(currentItem);
                 //console.log(parsed.name);
                 
@@ -49,7 +49,7 @@ export class ExpenseService {
                 //console.log("split", split);
                 var newExpense = new Expense(parsed.name, parsed.price, parsed.category, parsed.paymentMethod)
                 //console.log("expense created", newExpense)
-                this.currentExpenseNum += 1;
+                //this.currentExpenseNum += 1;
                 this.allExpenses.push(newExpense);
             }
         } else {
@@ -58,8 +58,8 @@ export class ExpenseService {
     }
 
     public save(newExpense:Expense) {
-        var currentKey:string = "expense" + this.currentExpenseNum;
-        this.currentExpenseNum += 1;
+        var currentKey:string = "expense" + newExpense.expenseName;
+        //this.currentExpenseNum += 1;
         window.localStorage.setItem(currentKey, JSON.stringify(newExpense));
         console.log(currentKey, newExpense);
         console.log("contents of storage: ", Object.entries(localStorage));
@@ -71,12 +71,25 @@ export class ExpenseService {
         window.localStorage.setItem("budget", JSON.stringify(budget));
     }
 
+    public itemAtKey(key:string) {
+        return JSON.parse(window.localStorage.getItem(key)!);
+    }
+
     public delete(key:string) {
         var toDelete = JSON.parse(window.localStorage.getItem(key)!);
         //this.currentExpenseNum -= 1;
         console.log("contents of storage before deletion: ", Object.entries(localStorage));
+        console.log("Item to delete: ", toDelete)
         window.localStorage.removeItem(key);
-        this.allExpenses = this.allExpenses.filter(expense => expense.expenseName != toDelete.name && expense.expensePrice != toDelete.price && expense.expenseCategory != toDelete.category && expense.expenseMethod != toDelete.paymentMethod)
+        for (let expense of this.allExpenses) {
+            if (expense.expenseName == toDelete.name && expense.expensePrice == toDelete.price && expense.expenseMethod == toDelete.paymentMethod) {
+                var index = this.allExpenses.indexOf(expense);
+                var removed = this.allExpenses.splice(index, 1);
+                console.log("index of item: ", index);
+                console.log("removed item: ", removed);
+                break;
+            }
+        }
         console.log("contents of storage after deletion: ", Object.entries(localStorage));
     }
 

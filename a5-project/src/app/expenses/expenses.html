@@ -34,12 +34,12 @@
 
     <!--delete expense dialog-->
     <div *ngIf="deleteVisible && expenses.length > 0">
-        <p>Which expense would you like to delete? (enter a number ID)</p>
-        <input type="number" [(ngModel)]="keyToDelete" name="deletion_key" placeholder="What to delete?" required><br><br>
+        <p>Which expense would you like to delete? (enter expense name)</p>
+        <input type="string" [(ngModel)]="keyToDelete" name="deletion_key" placeholder="What to delete?" required><br><br>
         <table id="navButtons">
             <tr class="buttons">
-                <td class="buttons"><button type="cancel" (click)="closeDelete()" id="cancelButton">Cancel</button></td>
-                <td class="buttons"><button type="submit" (click)="delete()">Delete</button></td>
+                <td class="buttons"><button type="cancel" (click)="closeDelete()" id="cancelButton2">Cancel</button></td>
+                <td class="buttons"><button id="deleteConfirm" type="submit" (click)="delete()">Delete</button></td>
             </tr>
         </table>
     </div>
@@ -60,7 +60,7 @@
             <th>Price</th>
             <th>Payment Method</th>
             <tr *ngFor="let expense of expenses">
-                <td>{{ currentExpenseNum }}</td>
+                <td>{{ expenses.indexOf(expense) + 1 }}</td>
                 <td>{{ expense.expenseCategory }}</td>
                 <td>{{ expense.expenseName }}</td>
                 <td>${{ expense.expensePrice }}</td>

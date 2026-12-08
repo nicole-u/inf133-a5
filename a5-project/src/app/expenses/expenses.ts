@@ -27,8 +27,8 @@ export class Expenses {
   budgetVisible:boolean = false;
   alertVisible:boolean = false;
   deleteVisible:boolean = false;
-  keyToDelete:number = 0;
-  currentExpenseNum:number;
+  keyToDelete:string = "";
+  failedDeletion:boolean = false;
 
   constructor (private expenseService: ExpenseService, private localStorage: LocalStorageService) {
     //this.expenseService.load();
@@ -38,7 +38,6 @@ export class Expenses {
       console.log("saved expenses: ", this.expenses[i]);
     }
     this.budget = this.expenseService.savedBudget;
-    this.currentExpenseNum = this.expenseService.currentExpenseNum;
   }
 
   showAlert() {
@@ -100,12 +99,19 @@ export class Expenses {
   }
 
   delete() {
-    console.log("before deletion", window.localStorage.length)
-    var key = "expense" + this.keyToDelete;
-    this.expenseService.delete(key);
-    console.log("expense deleted!")
-    console.log("after deletion", window.localStorage.length)
-    this.closeDelete();
+    try {
+      console.log("before deletion", window.localStorage.length)
+      var key = "expense" + this.keyToDelete;
+      var itemToDelete = this.expenseService.itemAtKey(key).price;
+      this.totalPrice -= itemToDelete;
+      this.expenseService.delete(key);
+      console.log("expense deleted!")
+      console.log("after deletion", window.localStorage.length)
+      this.failedDeletion = false;
+      this.closeDelete();
+    } catch {
+      this.failedDeletion = true;
+    }
   }
 
   clearAll() {

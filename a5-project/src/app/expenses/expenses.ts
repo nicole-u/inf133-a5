@@ -22,6 +22,9 @@ export class Expenses {
   expenseCategory:string="";
   expenseMethod:string = "";
   totalPrice:number = 0;
+  budget:number = 0;
+  overBudget:boolean = false;
+  budgetVisible:boolean = false;
 
   constructor (private expenseService: ExpenseService, private localStorage: LocalStorageService) {
     //this.expenseService.load();
@@ -29,6 +32,21 @@ export class Expenses {
     for (let i = 0; i < this.expenses.length; i++) {
       this.totalPrice += Number(this.expenses[i].expensePrice.toFixed(2))
     }
+    this.budget = this.expenseService.savedBudget;
+  }
+
+  openBudget() {
+    this.budgetVisible = true;
+  }
+
+  setBudget() {
+    console.log("new budget", this.budget);
+    this.expenseService.saveBudget(this.budget)
+    this.closeBudget();
+  }
+
+  closeBudget() {
+    this.budgetVisible = false;
   }
 
   open() {

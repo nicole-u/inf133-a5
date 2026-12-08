@@ -1,3 +1,4 @@
+<!--fonts-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Space%20Grotesk%7CJosefin%20Sans%7CUrbanist%7CGoogle%20Sans">
 
 <main>
@@ -6,17 +7,20 @@
     </header>
     <br>
     <button id="newExpense" (click)="open()">Add Expense</button>
+    <button id="newBudget" (click)="openBudget()">Set Budget</button>
     <p *ngIf="expenses.length <= 0 && !visible">No expenses! Click the button to add one.</p>
 
     <!--expense list-->
     <br>
-    <div *ngIf="expenses.length > 0 && !visible">
+    <div *ngIf="expenses.length > 0 && !visible && !budgetVisible">
         <table>
+            <th>#</th>
             <th>Category</th>
             <th>Name</th>
             <th>Price</th>
             <th>Payment Method</th>
             <tr *ngFor="let expense of expenses">
+                <td>{{ expenses.indexOf(expense)+1 }}</td>
                 <td>{{ expense.expenseCategory }}</td>
                 <td>{{ expense.expenseName }}</td>
                 <td>${{ expense.expensePrice }}</td>
@@ -25,11 +29,25 @@
 
         </table>
         <p><strong>Total:</strong> ${{ totalPrice.toFixed(2) }}</p>
+        <p *ngIf="budget > 0"><strong>Budget: </strong>$ {{ budget.toFixed(2) }}</p>
+        <p *ngIf="totalPrice >= budget" id="over"><strong>You are over budget!</strong></p>
+    </div>
+
+    <!--budget formmmm-->
+    <div *ngIf="budgetVisible" class="expense-form-container">
+        <h4 class="form-title">Set Budget</h4>
+        <form>
+            <label>Set Budget</label>
+            <br>
+            <input type="number" [(ngModel)]="budget" name="budget" placeholder="Set Budget" required><br><br>
+            <button type="submit" class="submitButton" (click)="setBudget()">Save</button>
+            <button type="cancel" (click)="closeBudget()" class="cancelButton">Cancel</button>
+        </form>
     </div>
 
     <!-- this would be a modal if it was ionic but tbh i hate ionic so it's an input form instead-->
     <div *ngIf="visible" class="expense-form-container">
-        <h4 id="form-title">New Expense</h4>
+        <h4 class="form-title">New Expense</h4>
 
         <form>
             <label><strong>*</strong> required</label><br><br>

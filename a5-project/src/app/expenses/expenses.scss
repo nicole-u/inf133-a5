@@ -36,7 +36,7 @@ tr, td {
     border:1px solid rgb(48, 68, 68)
 }
 
-#cancelButton {
+.cancelButton {
     background:#eaa2a2;
     padding:2%;
     font-size:1.1em;
@@ -45,7 +45,14 @@ tr, td {
     margin-bottom: 2%;
 }
 
-#submitButton {
+#over {
+    font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
+    font-size:1.2em;
+    padding:2%;
+    color:#500000;
+}
+
+.submitButton {
     background: #a2eab8;
     padding:2%;
     font-size: 1.1em;
@@ -57,6 +64,19 @@ tr, td {
 }
 
 #newExpense {
+    text-align:center;
+    justify-content:center;
+    display:flex;
+    font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;
+    background: #a2eab8;
+    font-weight:500;
+    font-size:1.2em;
+    padding: 1%;
+    width:30%;
+    border-color: rgb(69, 134, 126);
+}
+
+#newBudget {
     text-align:center;
     justify-content:center;
     display:flex;
@@ -89,7 +109,7 @@ header {
     box-shadow: 1px 4px 9px 0 rgba(0, 0, 0, 0.5);
 }
 
-#form-title {
+.form-title {
     text-align:center;
     justify-content:center;
     font-family: "Space Grotesk", "Josefin Sans", "Urbanist", sans-serif;

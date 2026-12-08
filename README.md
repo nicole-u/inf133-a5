@@ -12,7 +12,7 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 
 2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
-
+ng serve --open from root folder. maybe npm install because if you're reading this i probably deleted node_modules
 
 
 3. How long, in hours, did it take you to complete this assignment?
@@ -27,7 +27,7 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
-
+none
 
 
 ## Requirements
@@ -35,8 +35,8 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 6. How many assignment points do you believe you completed (replace the *'s with your numbers)?
 
 */10
-- */1 Styling
-- */1 Re-used Component
+- 1/1 Styling
+- 1/1 Re-used Component
 - */1 Multiple pages
 - */2 Interactivity
 - */3 Advanced feature
@@ -45,14 +45,14 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 ### Part 1: Styling
 7. In a couple of sentences, describe what **styling** you applied to your app to differentiate it from your framework's default components. Make sure to point out your colors, font, and other CSS property.
-
+I used a green color scheme since this is an expense tracker, and made sure to set it so there is proper contrast between all the elements. I also changed the default font to some that I pulled from Google Fonts, and set proper backups.
 
 
 ### Part 2: Basic features
 In a couple of sentences each, describe your app's ...
 
 8. re-usable components.
-
+I created a component called "Expense", which is reused every time the user enters in a new expense and shows up in the table. This component has variables for the name of the expense, the price, the category, and how it was paid for, and is used throughout the app.
 
 
 9. pages.
@@ -60,6 +60,7 @@ In a couple of sentences each, describe your app's ...
 
 
 10. interactive feature(s).
+Since this was created as an expense tracker, users are able to interact with the app by inputting their expenses in accordance with the form. They can also set their budget, and the app will tell them if their total spending has passed their budget. 
 
 
 

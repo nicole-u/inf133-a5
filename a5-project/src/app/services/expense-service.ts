@@ -9,6 +9,7 @@ import { Expense } from '../expenses/expense/expense';
 
 export class ExpenseService {
     public allExpenses:Expense[] = [];
+    public savedBudget:number = 0;
     currentExpenseNum:number = this.allExpenses.length + 1;
 
     constructor() {
@@ -21,6 +22,11 @@ export class ExpenseService {
         if (allKeys.length > 0) {
             for (var i=0; i<allKeys.length; i++) {
                 var currentKey = allKeys[i];
+                if (currentKey == "budget") {
+                    console.log("budget found", JSON.parse(localStorage.getItem(currentKey)!));
+                    this.savedBudget = Number(JSON.parse(localStorage.getItem(currentKey)!));
+                    continue;
+                }
                 console.log("key", i, currentKey);
                 var currentItem:string = localStorage.getItem(currentKey)!;
                 console.log("current item", currentItem);
@@ -55,5 +61,20 @@ export class ExpenseService {
         console.log(currentKey, newExpense);
         //this.allExpenses.push(newExpense);
         //console.log("saved", this.allExpenses)
+    }
+
+    public saveBudget(budget:number) {
+        window.localStorage.setItem("budget", JSON.stringify(budget));
+    }
+
+    public delete(key:string) {
+        var toDelete = JSON.parse(window.localStorage.getItem(key)!);
+        this.allExpenses = this.allExpenses.filter(expense => expense.expenseName != toDelete.name && expense.expensePrice != toDelete.price && expense.expenseCategory != toDelete.category && expense.expenseMethod != toDelete.paymentMethod)
+        window.localStorage.removeItem(key);
+    }
+
+    public clearAll() {
+        window.localStorage.clear();
+        this.allExpenses = [];
     }
 }
